@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>家計管理AIプロンプト集【厳選7】</title>
+<title>家計管理AIプロンプト集</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -297,18 +297,374 @@
   }
 
   .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ============ HOW TO USE GUIDE ============ */
+  .howto-section {
+    padding: 56px 24px 32px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, transparent 0%, rgba(36, 50, 72, 0.3) 100%);
+  }
+
+  .howto-container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .howto-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--rose-gold-bright);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .howto-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px;
+    color: var(--cream);
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 28px;
+    letter-spacing: 0.05em;
+  }
+
+  .howto-steps {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .howto-step {
+    display: flex;
+    gap: 16px;
+    padding: 16px 20px;
+    background: rgba(26, 35, 50, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    align-items: flex-start;
+  }
+
+  .howto-step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--rose-gold);
+    color: var(--navy-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .howto-step-text {
+    flex: 1;
+    font-size: 13.5px;
+    color: var(--text-primary);
+    line-height: 1.7;
+  }
+
+  .howto-step-text strong {
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  .howto-tools {
+    padding: 18px 22px;
+    background: rgba(229, 212, 183, 0.04);
+    border: 1px dashed rgba(229, 212, 183, 0.18);
+    border-radius: 6px;
+  }
+
+  .howto-tools-label {
+    font-size: 11.5px;
+    color: var(--rose-gold-bright);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .howto-tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .howto-tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--navy-deep);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--cream);
+    font-size: 12.5px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .howto-tool-link:hover {
+    border-color: var(--rose-gold);
+    background: rgba(201, 162, 138, 0.08);
+  }
+
+  .howto-tool-arrow {
+    color: var(--rose-gold-bright);
+    font-size: 11px;
+  }
+
+  .howto-note {
+    margin-top: 18px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    .howto-section { padding: 40px 18px 24px; }
+    .howto-title { font-size: 18px; }
+    .howto-step { padding: 14px 16px; }
+    .howto-step-text { font-size: 13px; }
+  }
+
+  /* ============ EXAMPLE BLOCK ============ */
+  .howto-example {
+    margin-top: 32px;
+    padding: 24px 22px;
+    background: rgba(36, 50, 72, 0.55);
+    border: 1px solid var(--rose-gold-soft);
+    border-radius: 8px;
+  }
+
+  .howto-example-title {
+    font-size: 13px;
+    color: var(--rose-gold-bright);
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .howto-example-lead {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    line-height: 1.7;
+  }
+
+  .howto-example-pair {
+    display: grid;
+    gap: 12px;
+  }
+
+  .howto-example-card {
+    padding: 14px 16px;
+    background: var(--navy-deep);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    position: relative;
+  }
+
+  .howto-example-card.after {
+    border-color: var(--rose-gold-soft);
+    background: rgba(201, 162, 138, 0.06);
+  }
+
+  .howto-example-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .howto-example-card.before .howto-example-tag {
+    background: rgba(245, 235, 219, 0.08);
+    color: var(--text-muted);
+  }
+
+  .howto-example-card.after .howto-example-tag {
+    background: var(--rose-gold);
+    color: var(--navy-deep);
+    font-weight: 600;
+  }
+
+  .howto-example-pre {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+  }
+
+  .howto-example-pre .filled {
+    color: var(--rose-gold-bright);
+    font-weight: 600;
+  }
+
+  .howto-example-arrow {
+    text-align: center;
+    color: var(--rose-gold-bright);
+    font-size: 14px;
+    margin: 4px 0;
+    letter-spacing: 0.2em;
+  }
+
+  .howto-example-tip {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: rgba(229, 212, 183, 0.04);
+    border-left: 2px solid var(--rose-gold-soft);
+    border-radius: 2px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    .howto-example { padding: 18px 14px; }
+    .howto-example-pre { font-size: 12px; }
+  }
+
+  /* ============ CATEGORY NAV (sticky) ============ */
+  .category-nav {
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(19, 27, 41, 0.95);
+    padding: 14px 0;
+  }
+
+  .category-nav-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--rose-gold-bright);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .category-list {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .category-list::-webkit-scrollbar { display: none; }
+
+  .category-btn {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text-secondary);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .category-btn:hover {
+    border-color: var(--rose-gold);
+    color: var(--cream);
+    background: rgba(201, 162, 138, 0.06);
+  }
+
+  .category-btn-num {
+    display: inline-block;
+    margin-right: 6px;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--rose-gold-bright);
+    font-weight: 600;
+  }
+
+  /* ============ CATEGORY SECTIONS ============ */
+  .category-block {
+    margin-bottom: 60px;
+    scroll-margin-top: 90px;
+  }
+
+  .category-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .category-header-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--rose-gold-bright);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .category-header h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(22px, 3.5vw, 28px);
+    color: var(--cream);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* tier badges */
+  .prompt-tier {
+    display: inline-block;
+    font-size: 10.5px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  .prompt-tier.light {
+    background: rgba(229, 212, 183, 0.15);
+    color: var(--champagne);
+    border: 1px solid rgba(229, 212, 183, 0.3);
+  }
+
+  .prompt-tier.deep {
+    background: rgba(201, 162, 138, 0.18);
+    color: var(--rose-gold-bright);
+    border: 1px solid var(--rose-gold-soft);
+  }
+
+  /* light variant of card has subtler treatment */
+  .prompt-card.light::before {
+    background: linear-gradient(180deg, var(--champagne), var(--rose-gold));
+    opacity: 0.55;
+  }
 </style>
 </head>
 <body>
 
 <section class="hero">
   <div class="hero-eyebrow">— AI Prompts Collection —</div>
-  <div class="hero-badge">無料特典 ／ 厳選 7プロンプト</div>
-  <h1>家計管理AIプロンプト集<br>【厳選7】</h1>
+  <div class="hero-badge">無料特典 ／ 14プロンプト（軽量7＋深掘り7）</div>
+  <h1>家計管理AIプロンプト集</h1>
   <p class="hero-sub">
     「考える」から「行動する」への、最初の一歩。<br>
-    お使いのAIにそのまま貼って使える、<br>
-    家計改善の入口になる7つのプロンプト。
+    まずは"軽量プロンプト"でAIに相談、<br>
+    慣れたら"深掘りプロンプト"で本格診断へ。
   </p>
   <div class="hero-disclaimer">
     ※ AIの回答には一般的なデータが含まれます。<br>
@@ -316,14 +672,119 @@
   </div>
 </section>
 
+<section class="howto-section">
+  <div class="howto-container">
+    <div class="howto-eyebrow">— How to Use —</div>
+    <h2 class="howto-title">はじめての方へ・使い方</h2>
+
+    <div class="howto-steps">
+      <div class="howto-step">
+        <div class="howto-step-num">1</div>
+        <div class="howto-step-text">
+          下のプロンプトの<strong>「プロンプトをコピー」ボタン</strong>を押す
+        </div>
+      </div>
+      <div class="howto-step">
+        <div class="howto-step-num">2</div>
+        <div class="howto-step-text">
+          AI（ChatGPTなど）の<strong>入力欄に貼り付け</strong>る
+        </div>
+      </div>
+      <div class="howto-step">
+        <div class="howto-step-num">3</div>
+        <div class="howto-step-text">
+          プロンプト内の<strong>「◯◯」の部分を自分の情報に書き換え</strong>て送信
+        </div>
+      </div>
+    </div>
+
+    <div class="howto-example">
+      <div class="howto-example-title">📝 「◯◯」の書き換え例</div>
+      <div class="howto-example-lead">プロンプト内の「◯◯」が、あなたの情報を書く場所です。<br>下の例のように、自分の状況に置き換えて送信してください。</div>
+
+      <div class="howto-example-pair">
+        <div class="howto-example-card before">
+          <span class="howto-example-tag">そのまま（書く前）</span>
+          <div class="howto-example-pre">・世帯手取り月収：◯◯万円
+・家族構成：◯人家族（夫・私・子◯人）
+・住居：持ち家／賃貸（家賃◯万円）
+・改善したい悩みTOP1：◯◯</div>
+        </div>
+
+        <div class="howto-example-arrow">▼</div>
+
+        <div class="howto-example-card after">
+          <span class="howto-example-tag">あなたの情報に置き換え</span>
+          <div class="howto-example-pre">・世帯手取り月収：<span class="filled">35万円</span>
+・家族構成：<span class="filled">4人家族（夫・私・子2人）</span>
+・住居：<span class="filled">賃貸（家賃9万円）</span>
+・改善したい悩みTOP1：<span class="filled">教育費の貯まりが遅い</span></div>
+        </div>
+      </div>
+
+      <div class="howto-example-tip">💡 数字が分からない部分は「分からない」「未確認」と書いてもOK。<br>AIがその前提で答えてくれます。</div>
+    </div>
+
+    <div class="howto-tools">
+      <div class="howto-tools-label">▼ おすすめのAI（無料で使えます）</div>
+      <div class="howto-tools-grid">
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="howto-tool-link">ChatGPT <span class="howto-tool-arrow">↗</span></a>
+      </div>
+    </div>
+
+    <p class="howto-note">スマホでもパソコンでも使えます。<br>※他のAI（Gemini／Claudeなど）でも使えますが、ChatGPTで動作確認しています。</p>
+  </div>
+</section>
+
+<nav class="category-nav">
+  <div class="category-nav-label">— Quick Jump —</div>
+  <div class="category-list">
+    <a href="#cat1" class="category-btn"><span class="category-btn-num">01</span>現在地を知る</a>
+    <a href="#cat2" class="category-btn"><span class="category-btn-num">02</span>固定費を削る</a>
+    <a href="#cat3" class="category-btn"><span class="category-btn-num">03</span>食費・日用品</a>
+    <a href="#cat4" class="category-btn"><span class="category-btn-num">04</span>教育費</a>
+    <a href="#cat5" class="category-btn"><span class="category-btn-num">05</span>投資・NISA・iDeCo</a>
+    <a href="#cat6" class="category-btn"><span class="category-btn-num">06</span>税金・給付金</a>
+    <a href="#cat7" class="category-btn"><span class="category-btn-num">07</span>夫婦・家族</a>
+  </div>
+</nav>
+
 <section class="prompts-section">
   <div class="container">
-    <div class="prompts-grid">
 
-      <!-- 01 -->
-      <div class="prompt-card">
-        <span class="prompt-eyebrow">— 01 / 現在地を知る —</span>
-        <h3 class="prompt-title">月の支出内訳を整理する</h3>
+    <!-- ============ CATEGORY 1: 現在地を知る ============ -->
+    <div class="category-block" id="cat1">
+      <div class="category-header">
+        <div class="category-header-eyebrow">— Chapter 01 —</div>
+        <h2>現在地を知る</h2>
+      </div>
+      <div class="prompts-grid">
+
+        <!-- Light 01 -->
+        <div class="prompt-card light">
+          <span class="prompt-tier light">ファーストステップ・軽量</span>
+          <h3 class="prompt-title">お金の不安をAIに話してみる</h3>
+          <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>思いつくままに3行書くだけ。情報整理ゼロでOK</div>
+          <div class="prompt-body">私の家計の悩みを聞いてください。
+
+【私の状況（思いつくまま3行で）】
+1. ◯◯
+2. ◯◯
+3. ◯◯
+
+私の話を聞いて、
+1. どんな状況にあるか整理してください
+2. 何から手をつけるのが現実的か3つ提案してください
+3. 私が見逃してそうな問題点があれば教えてください
+
+専門用語は使わず、分かりやすい言葉で答えてください。</div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
+
+        <!-- Heavy 01 -->
+        <div class="prompt-card">
+          <span class="prompt-tier deep">深掘り・本格診断</span>
+          <h3 class="prompt-title">月の支出内訳を整理する</h3>
         <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>銀行・クレカ明細をCSV／スクショ／コピペで貼り付け</div>
         <div class="prompt-body">あなたは中立的な家計改善FP。商品の販売はせず、家計簿アプリの使い方も知り尽くしている前提で答えて。
 
@@ -344,30 +805,69 @@
 ※「節約しましょう」のような抽象論ではなく、解約URLや窓口名まで具体的に。
 
 【支出データ】
-（CSV／スクショ／箇条書きをここに貼る）
+（CSV／スクショ／箇条書きをここに貼る → ◯◯◯◯）
 
 【私の世帯情報】
-・世帯手取り月収：
-・家族構成：
+・世帯手取り月収：◯◯万円
+・家族構成：◯人家族（大人◯人・子◯人）
 ・住居：持ち家／賃貸
-・改善したい悩みTOP1：</div>
-        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
-      </div>
+・改善したい悩みTOP1：◯◯</div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
 
-      <!-- 02 -->
-      <div class="prompt-card">
-        <span class="prompt-eyebrow">— 02 / 固定費を削る —</span>
-        <h3 class="prompt-title">サブスク棚卸しシート</h3>
+      </div>
+    </div>
+
+    <!-- ============ CATEGORY 2: 固定費を削る ============ -->
+    <div class="category-block" id="cat2">
+      <div class="category-header">
+        <div class="category-header-eyebrow">— Chapter 02 —</div>
+        <h2>固定費を削る</h2>
+      </div>
+      <div class="prompts-grid">
+
+        <!-- Light 02 -->
+        <div class="prompt-card light">
+          <span class="prompt-tier light">ファーストステップ・軽量</span>
+          <h3 class="prompt-title">固定費の削減ポテンシャル診断</h3>
+          <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>手取りと固定費の概算だけ入力。1分診断</div>
+          <div class="prompt-body">我が家の固定費が削れる余地があるか、ざっくり診断してください。
+
+【入力】
+・世帯手取り月収：◯◯万円
+・月の固定費合計（住居・通信・保険・サブスク・教育の月謝など）：◯◯万円
+・家族構成：◯人家族（大人◯人・子◯人）
+
+以下を1分で答えてください。
+
+1. 固定費比率：手取りの何%か → 平均と比べて多い／普通／少ない
+
+2. 削れる可能性が高い順に3つ
+　（例：通信費・保険・サブスクなど、項目名と理由）
+
+3. それぞれの「削れる可能性」のざっくり感覚
+　（例：通信費なら月◯円〜◯円減らせるかも）
+
+4. 「まず最初に手をつけるべきもの」を1つ、理由つきで
+
+専門用語は使わず、初心者にも分かるように答えてください。</div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
+
+        <!-- Heavy 02 -->
+        <div class="prompt-card">
+          <span class="prompt-tier deep">深掘り・本格診断</span>
+          <h3 class="prompt-title">サブスク棚卸しシート</h3>
         <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>クレカ・銀行明細をCSV／スクショで貼り付け（隠れサブスク発掘）</div>
         <div class="prompt-body">あなたは固定費削減のプロ。
 私の明細から「隠れサブスク」も含めて全て洗い出し、続ける／解約する／代替に切替の判定をして。
 
 【入力】
-・クレカ・キャリア決済・銀行口座引落しの明細（CSV／スクショ／箇条書き）：
+・クレカ・キャリア決済・銀行口座引落しの明細（CSV／スクショ／箇条書き）：◯◯◯◯
 
 【私の状況】
-・月の趣味・娯楽予算：
-・解約しても困らない条件：（例：3ヶ月使ってない／代替がある／値上げされた）
+・月の趣味・娯楽予算：◯◯◯◯円
+・解約しても困らない条件：◯◯（例：3ヶ月使ってない／代替がある／値上げされた）
 
 以下を出力して。
 
@@ -392,50 +892,50 @@
 5. 「今すぐ解約すべきTOP1」（最も後回しにされがちなもの）
 
 最後に、解約後にやるべきこと（解約手続き完了メールの保存・カード明細での確認・1ヶ月後の利用感ヒアリング）を3ステップで提示。</div>
-        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
-      </div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
 
-      <!-- 03 -->
-      <div class="prompt-card">
-        <span class="prompt-eyebrow">— 03 / 固定費を削る —</span>
-        <h3 class="prompt-title">保険を見直す（FP診断）</h3>
+        <!-- Heavy 03 -->
+        <div class="prompt-card">
+          <span class="prompt-tier deep">深掘り・本格診断</span>
+          <h3 class="prompt-title">保険を見直す（FP診断）</h3>
         <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>家計全体（貯蓄・収入・住居）を含めてFP視点で診断</div>
         <div class="prompt-body">あなたは保険商品を販売しない独立系FP。
 保険会社の営業トークは無視し、日本の社会保障制度を前提に、本当に必要な保障だけに絞り込んで診断して。
 
 【契約中の保険】（生命・医療・がん・火災・学資・個人年金・就業不能など全て）
-1. 保険名／月額／加入年齢／主な保障内容／更新型 or 終身：
-2.
-3.
+1. 保険名／月額／加入年齢／主な保障内容／更新型 or 終身：◯◯
+2. ◯◯
+3. ◯◯
 
 【家族構成】
-・夫（年齢／職業／年収／健康状態）：
-・私（年齢／職業／年収／健康状態）：
-・子（年齢・人数）：
+・夫（年齢／職業／年収／健康状態）：◯◯歳／◯◯／◯◯◯万円／◯◯
+・私（年齢／職業／年収／健康状態）：◯◯歳／◯◯／◯◯◯万円／◯◯
+・子（年齢・人数）：◯◯
 
 【貯蓄・資産】
-・生活防衛資金（普通預金）：
-・教育資金（学資保険／NISA等）：
-・老後資金（NISA／iDeCo／企業型DC）：
-・その他資産：
-・総資産：
+・生活防衛資金（普通預金）：◯◯万円
+・教育資金（学資保険／NISA等）：◯◯万円
+・老後資金（NISA／iDeCo／企業型DC）：◯◯万円
+・その他資産：◯◯万円
+・総資産：◯◯万円
 
 【住居】
-・持ち家／賃貸：
-・住宅ローン残高：
+・持ち家／賃貸：◯◯
+・住宅ローン残高：◯◯◯◯万円
 ・団信加入：あり／なし／3大疾病特約あり
-・住居費：月
+・住居費：月◯万円
 
 【公的保障の確認】
 ・健康保険：会社員（健保組合）／国保／公務員共済
 ・健保組合の付加給付：あり（自己負担上限◯円）／なし／不明
-・遺族年金の見込額（ねんきんネットで確認）：
+・遺族年金の見込額（ねんきんネットで確認）：月◯◯万円
 ・傷病手当金：あり（金額／期間）／なし
 
 【リスク許容度・希望】
-・最も不安なリスク：
-・絶対に守りたいこと：
-・現在の月の保険料合計：
+・最も不安なリスク：◯◯
+・絶対に守りたいこと：◯◯
+・現在の月の保険料合計：◯◯◯◯円
 
 以下を診断して。
 
@@ -476,41 +976,120 @@
 　・解約返戻金の課税関係
 
 保険業界の常識（「医療保険は必須」等）に流されず、消費者目線で正直に診断して。</div>
-        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
-      </div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
 
-      <!-- 04 -->
-      <div class="prompt-card">
-        <span class="prompt-eyebrow">— 04 / 教育費 —</span>
-        <h3 class="prompt-title">教育費シミュレーション（大学卒業まで）</h3>
+      </div>
+    </div>
+
+    <!-- ============ CATEGORY 3: 食費・日用品 ============ -->
+    <div class="category-block" id="cat3">
+      <div class="category-header">
+        <div class="category-header-eyebrow">— Chapter 03 —</div>
+        <h2>食費・日用品</h2>
+      </div>
+      <div class="prompts-grid">
+
+        <!-- Light 03 -->
+        <div class="prompt-card light">
+          <span class="prompt-tier light">ファーストステップ・軽量</span>
+          <h3 class="prompt-title">食費が多すぎないかザックリ診断</h3>
+          <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>先週のなんとなくの記憶でOK。家計簿不要</div>
+          <div class="prompt-body">我が家の食費が多すぎないか診断してください。
+
+【先週の食費（なんとなくの記憶でOK）】
+・スーパーの買い物：◯回くらい、1回あたり◯◯◯◯円くらい
+・外食・お惣菜・テイクアウト：◯回くらい、合計◯◯◯◯円くらい
+・コンビニ：◯回くらい、合計◯◯◯◯円くらい
+・カフェ・お菓子・ちょこっと買い：◯◯◯◯円くらい
+
+【家族構成】
+◯人家族（大人◯人・子◯人）
+
+【手取り月収】
+◯◯万円
+
+以下を答えてください。
+
+1. 1ヶ月の食費の概算
+
+2. 同じ家族構成・手取りの平均と比べて
+　多すぎ／普通／少ない
+
+3. 削りやすいポイント3つ（具体的に）
+
+4. 削りすぎると逆効果になる場合の注意点
+
+数字は概算でOKです。専門用語は使わずに。</div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ CATEGORY 4: 教育費 ============ -->
+    <div class="category-block" id="cat4">
+      <div class="category-header">
+        <div class="category-header-eyebrow">— Chapter 04 —</div>
+        <h2>教育費</h2>
+      </div>
+      <div class="prompts-grid">
+
+        <!-- Light 04 -->
+        <div class="prompt-card light">
+          <span class="prompt-tier light">ファーストステップ・軽量</span>
+          <h3 class="prompt-title">教育費がいくら必要か感覚値で知る</h3>
+          <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>子の年齢と進路イメージだけ。細かい数字は要らない</div>
+          <div class="prompt-body">我が家の教育費が大学卒業までいくら必要か、ザックリ教えてください。
+
+【子どもの情報】
+・第1子：◯歳、進路イメージは「公立中心／私立中心／まだ分からない」
+・第2子：◯歳、進路イメージは「公立中心／私立中心／まだ分からない」
+（必要なら第3子も）
+
+【知りたいこと】
+1. 全体でいくら必要そうか（中央値と最大ケース）
+2. 月いくら貯めれば間に合うか
+3. 「これだけは始めておくべき」優先アクション1つ
+
+専門用語は使わず、ざっくりの金額感で答えてください。
+細かい計算は後でじっくりやるので、まずは「だいたいの規模感」を知りたいです。</div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
+
+        <!-- Heavy 04 -->
+        <div class="prompt-card">
+          <span class="prompt-tier deep">深掘り・本格診断</span>
+          <h3 class="prompt-title">教育費シミュレーション（大学卒業まで）</h3>
         <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>子どもの年齢と進学希望を入れて、必要金額と貯蓄ペースを試算</div>
         <div class="prompt-body">あなたは教育資金プランナー。
 我が家の教育費を、文科省「子供の学習費調査」と日本政策金融公庫「教育費負担の実態調査」の最新データを前提に試算して。
 
 【子どもの情報】
-・第1子：年齢／性別
-・第2子：
-・第3子：
+・第1子：◯歳／◯（性別）
+・第2子：◯歳／◯
+・第3子：◯歳／◯
 
 【希望進路パターン】（公立／私立のいずれかで）
-・幼稚園：
-・小学校：
-・中学校：
-・高校：
-・大学：（国公立・私立文系・私立理系・医歯薬・自宅外通学の有無）
+・幼稚園：◯◯
+・小学校：◯◯
+・中学校：◯◯
+・高校：◯◯
+・大学：◯◯（国公立・私立文系・私立理系・医歯薬・自宅外通学の有無）
 
 【現在の貯蓄】
-・教育資金専用口座：
-・学資保険：（月額／満期金額／返戻率）
-・NISA・ジュニア枠：
-・児童手当の貯蓄状況：
+・教育資金専用口座：◯◯万円
+・学資保険：◯◯（月額／満期金額／返戻率）
+・NISA・ジュニア枠：◯◯万円
+・児童手当の貯蓄状況：◯◯
 
 【世帯収入】
-・夫の手取り：
-・私の手取り：
-・住宅ローン残高：
+・夫の手取り：月◯◯万円
+・私の手取り：月◯◯万円
+・住宅ローン残高：◯◯◯◯万円
 
 【気になっていること】
+◯◯
 
 以下を出力して。
 
@@ -539,34 +1118,74 @@
 　・期限／金額／開始手順
 
 最後に、不足額が大きい場合の現実的な選択肢（進路変更・働き方変更・受験戦略）を提示。</div>
-        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
-      </div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
 
-      <!-- 05 -->
-      <div class="prompt-card">
-        <span class="prompt-eyebrow">— 05 / 投資・NISA・iDeCo —</span>
-        <h3 class="prompt-title">NISA・iDeCo どっちから始める</h3>
+      </div>
+    </div>
+
+    <!-- ============ CATEGORY 5: 投資・NISA・iDeCo ============ -->
+    <div class="category-block" id="cat5">
+      <div class="category-header">
+        <div class="category-header-eyebrow">— Chapter 05 —</div>
+        <h2>投資・NISA・iDeCo</h2>
+      </div>
+      <div class="prompts-grid">
+
+        <!-- Light 05 -->
+        <div class="prompt-card light">
+          <span class="prompt-tier light">ファーストステップ・軽量</span>
+          <h3 class="prompt-title">NISA・iDeCo どっちから始める？1分診断</h3>
+          <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>年齢と働き方だけで優先度が分かる</div>
+          <div class="prompt-body">NISAとiDeCoのどちらから始めるべきか、私の状況で1分診断してください。
+
+【私の状況】
+・年齢：◯◯歳
+・働き方：会社員／自営業／専業主婦・主夫／パート
+・年収（額面）：◯◯◯万円
+・運用に回せそうな月額：◯◯◯◯円
+・現在の貯金：◯◯万円
+・NISA・iDeCoの経験：両方なし／NISAだけある／iDeCoだけある
+
+以下を答えてください。
+
+1. NISAとiDeCo、どっちが優先？理由を1〜2行で
+
+2. 月いくら積み立てるのが現実的か
+
+3. 「絶対にやってはいけないNG」を1つ
+
+4. 始める前に1つだけ確認すべきこと
+
+専門用語は使わず、初めて投資する人向けに答えてください。</div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
+
+        <!-- Heavy 05 -->
+        <div class="prompt-card">
+          <span class="prompt-tier deep">深掘り・本格診断</span>
+          <h3 class="prompt-title">NISA・iDeCo どっちから始める</h3>
         <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>始めるか迷っている人向け・優先順位を判断</div>
         <div class="prompt-body">あなたは中立的な独立系FP。
 私の状況に最適なNISA・iDeCoの活用プランを、節税効果と流動性の両面で教えて。
 
 【私の情報】
-・年齢：
-・年収（額面）：
+・年齢：◯◯歳
+・年収（額面）：◯◯◯万円
 ・働き方：会社員／自営業／専業主婦・主夫／パート
-・配偶者の年収：
-・子の年齢・人数：
+・配偶者の年収：◯◯◯万円
+・子の年齢・人数：◯◯
 ・住宅ローン控除：あり（残り◯年）／なし
-・所得税率（住宅ローン控除後の実効税率）：
+・所得税率（住宅ローン控除後の実効税率）：◯%
 
 【現在の運用】
 ・NISA：している（つみたて／成長／満額活用）／していない
-・iDeCo：している（月◯円）／していない
-・企業型DC：あり（マッチング拠出◯円）／なし
+・iDeCo：している（月◯◯◯◯円）／していない
+・企業型DC：あり（マッチング拠出◯◯◯◯円）／なし
 
 【ゴール】
 ・最優先：教育費／老後資金／資産形成全般／節税
-・運用に回せる月額：
+・運用に回せる月額：◯◯◯◯円
 
 以下を教えて。
 
@@ -597,13 +1216,52 @@
 　・つみたて投資枠／成長投資枠／iDeCo の月額配分
 
 最後に「我が家がまずやる1つ」を1行で。</div>
-        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
-      </div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
 
-      <!-- 06 -->
-      <div class="prompt-card">
-        <span class="prompt-eyebrow">— 06 / 税金・給付金 —</span>
-        <h3 class="prompt-title">ふるさと納税の限度額</h3>
+      </div>
+    </div>
+
+    <!-- ============ CATEGORY 6: 税金・給付金 ============ -->
+    <div class="category-block" id="cat6">
+      <div class="category-header">
+        <div class="category-header-eyebrow">— Chapter 06 —</div>
+        <h2>税金・給付金</h2>
+      </div>
+      <div class="prompts-grid">
+
+        <!-- Light 06 -->
+        <div class="prompt-card light">
+          <span class="prompt-tier light">ファーストステップ・軽量</span>
+          <h3 class="prompt-title">使えそうな制度・給付金を棚卸し</h3>
+          <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>家族構成と働き方だけで該当制度が分かる</div>
+          <div class="prompt-body">我が家が使えそうなお金関連の制度・給付金を棚卸ししてください。
+
+【家族構成・働き方】
+・夫の働き方：会社員（健保組合／協会けんぽ）／自営業／公務員
+・私の働き方：会社員／自営業／専業主婦・主夫／パート
+・子の人数・年齢：◯◯
+・住居：持ち家／賃貸
+・住宅ローン：あり（残り◯年）／なし
+
+以下を答えてください。
+
+1. 使える可能性が高い制度TOP5（重要度順）
+
+2. それぞれ「いつ・どこで申請するか」を1行で
+
+3. 「特に取りこぼしが多い制度」TOP1を理由つきで
+
+4. 申請忘れに気づいた場合、さかのぼれる制度・年数
+
+【注意】最終確定額・申請可否は必ず公式窓口で確認してください、と回答末尾に明記してください。</div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
+
+        <!-- Heavy 06 -->
+        <div class="prompt-card">
+          <span class="prompt-tier deep">深掘り・本格診断</span>
+          <h3 class="prompt-title">ふるさと納税の限度額</h3>
         <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>年収と家族構成から「概算」を出す。実寄付前に必ず公式シミュレーターで二重確認。</div>
         <div class="prompt-body">あなたは税理士。
 ふるさと納税の限度額の「概算」と最適活用法を、最新の控除ルールで教えて。
@@ -611,16 +1269,16 @@
 ※AI試算は概算のみ。最終確定額は必ず公式シミュレーターで二重確認してから寄付する前提で答えて。
 
 【家族情報】
-・夫の年収（額面）：
-・私の年収（額面）：
-・子の人数・年齢（16歳以上は扶養控除あり）：
-・住宅ローン控除：あり（年間控除額◯円）／なし
-・iDeCo：月◯円
-・小規模企業共済：月◯円
-・医療費控除予定額：
-・社会保険料控除（給与天引き分以外）：
-・生命保険料控除：
-・地震保険料控除：
+・夫の年収（額面）：◯◯◯万円
+・私の年収（額面）：◯◯◯万円
+・子の人数・年齢（16歳以上は扶養控除あり）：◯◯
+・住宅ローン控除：あり（年間控除額◯◯◯◯円）／なし
+・iDeCo：月◯◯◯◯円
+・小規模企業共済：月◯◯◯◯円
+・医療費控除予定額：◯◯◯◯円
+・社会保険料控除（給与天引き分以外）：◯◯◯◯円
+・生命保険料控除：◯◯◯◯円
+・地震保険料控除：◯◯◯◯円
 
 以下を教えて。
 
@@ -662,23 +1320,66 @@
 最後に必ず以下を出力：
 「我が家の今年の最適寄付額（概算）：◯◯円」
 「⚠️ この金額はAIによる概算です。実際の寄付前に、上記の公式シミュレーター（できれば2社）で必ず再計算してください。AIは最新の税制改正・自治体ごとの細かい控除を反映できない可能性があります。」</div>
-        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
-      </div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
 
-      <!-- 07 -->
-      <div class="prompt-card">
-        <span class="prompt-eyebrow">— 07 / 夫婦・家族 —</span>
-        <h3 class="prompt-title">夫婦お金会議の議事進行</h3>
+      </div>
+    </div>
+
+    <!-- ============ CATEGORY 7: 夫婦・家族 ============ -->
+    <div class="category-block" id="cat7">
+      <div class="category-header">
+        <div class="category-header-eyebrow">— Chapter 07 —</div>
+        <h2>夫婦・家族</h2>
+      </div>
+      <div class="prompts-grid">
+
+        <!-- Light 07 -->
+        <div class="prompt-card light">
+          <span class="prompt-tier light">ファーストステップ・軽量</span>
+          <h3 class="prompt-title">夫にお金の話を切り出すフレーズ集</h3>
+          <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>夫のタイプを選んで、話したいテーマを書くだけ</div>
+          <div class="prompt-body">夫にお金の話を切り出すための、フレーズ案を作ってください。
+
+【夫のタイプ】（当てはまるものを選ぶ）
+□ 数字を見るのが苦手
+□ 細かい話が嫌い
+□ プライドが高い
+□ お金の話＝責められる、と感じやすい
+□ 楽観的で危機感がない
+□ 興味はあるけど一歩踏み出せない
+
+【話したいテーマ】
+◯◯（例：保険を見直したい／NISAを始めたい／教育費が心配）
+
+以下を答えてください。
+
+1. 切り出しの第一声（5案、夫のタイプに合わせて）
+
+2. 絶対に避けたいNGワード3つ
+
+3. 話を続けやすくする「相槌・返し方」3つ
+
+4. 夫が黙ったときの場の戻し方
+
+責める／問い詰めるトーンにならないように。</div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
+
+        <!-- Heavy 07 -->
+        <div class="prompt-card">
+          <span class="prompt-tier deep">深掘り・本格診断</span>
+          <h3 class="prompt-title">夫婦お金会議の議事進行</h3>
         <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>夫婦お金会議の議題と進行を作る</div>
         <div class="prompt-body">あなたは夫婦カウンセリングと家計に詳しいFP。
 夫婦で月1回行うお金会議の進行台本を作って。
 ※片方が責められたり、感情的な口論にならないトーンで。
 
 【今月の状況】
-・先月の家計収支：
-・今月起きたお金関係の出来事（昇給・予想外の出費など）：
-・直近の悩み：
-・夫婦で話したいテーマ：
+・先月の家計収支：◯◯◯◯円（黒字／赤字）
+・今月起きたお金関係の出来事（昇給・予想外の出費など）：◯◯
+・直近の悩み：◯◯
+・夫婦で話したいテーマ：◯◯
 
 【会議の目的】（チェック）
 ・現状共有
@@ -687,9 +1388,9 @@
 ・特別な決断（転職・引越し・大きな買い物）
 
 【私たち夫婦の特徴】
-・夫の性格：
-・私の性格：
-・お金の話で揉めやすいパターン：
+・夫の性格：◯◯
+・私の性格：◯◯
+・お金の話で揉めやすいパターン：◯◯
 
 以下を出力して。
 
@@ -719,10 +1420,12 @@
 　・「来月までに2人で達成したい1つ」を決める
 
 最後に、会議が荒れたときに使う「タイムアウト合言葉」を1つ提案。</div>
-        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
-      </div>
+          <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+        </div>
 
+      </div>
     </div>
+
   </div>
 </section>
 
