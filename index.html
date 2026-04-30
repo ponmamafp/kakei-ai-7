@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家計管理AIプロンプト集【厳選7】</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2332;
+    --navy-light: #243248;
+    --navy-deep: #131b29;
+    --rose-gold: #C9A28A;
+    --rose-gold-bright: #d8b59f;
+    --rose-gold-soft: #b89178;
+    --champagne: #E5D4B7;
+    --cream: #F5EBDB;
+    --cream-soft: #FAF6F0;
+    --text-primary: #F5EBDB;
+    --text-secondary: rgba(245, 235, 219, 0.75);
+    --text-muted: rgba(245, 235, 219, 0.55);
+    --border: rgba(229, 212, 183, 0.18);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--navy-deep);
+    color: var(--text-primary);
+    line-height: 1.8;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(201, 162, 138, 0.08) 0%, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(229, 212, 183, 0.06) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  .hero {
+    padding: 80px 24px 60px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(201, 162, 138, 0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    color: var(--rose-gold-bright);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--rose-gold-soft);
+    border-radius: 100px;
+    background: rgba(201, 162, 138, 0.08);
+    font-size: 11px;
+    color: var(--rose-gold-bright);
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    position: relative;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin: 0 auto 32px;
+    line-height: 2;
+    position: relative;
+  }
+
+  .hero-disclaimer {
+    margin: 32px auto 0;
+    max-width: 480px;
+    padding: 12px 20px;
+    background: rgba(229, 212, 183, 0.04);
+    border: 1px dashed rgba(229, 212, 183, 0.2);
+    border-radius: 4px;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+
+  .prompts-section { padding: 60px 24px 100px; }
+
+  .prompts-grid { display: grid; gap: 28px; }
+
+  .prompt-card {
+    background: linear-gradient(135deg, rgba(36, 50, 72, 0.6), rgba(26, 35, 50, 0.8));
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px 28px;
+    transition: all 0.4s ease;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prompt-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--rose-gold), var(--champagne));
+    opacity: 0.7;
+  }
+
+  .prompt-card:hover {
+    border-color: var(--rose-gold);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .prompt-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    color: var(--rose-gold-bright);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .prompt-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(201, 162, 138, 0.12);
+    color: var(--rose-gold-bright);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .prompt-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 19px;
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .prompt-usage {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    background: rgba(229, 212, 183, 0.04);
+    border-left: 2px solid var(--rose-gold-soft);
+    border-radius: 2px;
+  }
+
+  .prompt-usage-label {
+    color: var(--rose-gold-bright);
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  .prompt-body {
+    background: var(--navy-deep);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    position: relative;
+  }
+
+  .copy-btn {
+    width: 100%;
+    padding: 13px 24px;
+    background: transparent;
+    border: 1px solid var(--rose-gold);
+    border-radius: 4px;
+    color: var(--rose-gold-bright);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .copy-btn:hover { background: var(--rose-gold); color: var(--navy-deep); }
+  .copy-btn.copied {
+    background: rgba(229, 212, 183, 0.15);
+    border-color: var(--champagne);
+    color: var(--champagne);
+  }
+
+  .copy-icon::before { content: '📋'; margin-right: 4px; }
+  .copy-btn.copied .copy-icon::before { content: '✓'; }
+
+  footer {
+    background: var(--navy-deep);
+    border-top: 1px solid var(--border);
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .prompt-card:nth-child(1) { animation-delay: 0.05s; }
+  .prompt-card:nth-child(2) { animation-delay: 0.1s; }
+  .prompt-card:nth-child(3) { animation-delay: 0.15s; }
+  .prompt-card:nth-child(4) { animation-delay: 0.2s; }
+  .prompt-card:nth-child(5) { animation-delay: 0.25s; }
+  .prompt-card:nth-child(6) { animation-delay: 0.3s; }
+  .prompt-card:nth-child(7) { animation-delay: 0.35s; }
+
+  @media (max-width: 768px) {
+    .hero { padding: 60px 20px 40px; }
+    .prompts-section { padding: 40px 20px 60px; }
+    .prompt-card { padding: 24px 18px; }
+    .prompt-title { font-size: 17px; }
+    .prompt-body { padding: 16px; font-size: 12.5px; }
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--rose-gold);
+    color: var(--navy-deep);
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-eyebrow">— AI Prompts Collection —</div>
+  <div class="hero-badge">無料特典 ／ 厳選 7プロンプト</div>
+  <h1>家計管理AIプロンプト集<br>【厳選7】</h1>
+  <p class="hero-sub">
+    「考える」から「行動する」への、最初の一歩。<br>
+    お使いのAIにそのまま貼って使える、<br>
+    家計改善の入口になる7つのプロンプト。
+  </p>
+  <div class="hero-disclaimer">
+    ※ AIの回答には一般的なデータが含まれます。<br>
+    最終判断は、あなたのご家庭の状況に合わせてご活用ください。
+  </div>
+</section>
+
+<section class="prompts-section">
+  <div class="container">
+    <div class="prompts-grid">
+
+      <!-- 01 -->
+      <div class="prompt-card">
+        <span class="prompt-eyebrow">— 01 / 現在地を知る —</span>
+        <h3 class="prompt-title">月の支出内訳を整理する</h3>
+        <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>銀行・クレカ明細をCSV／スクショ／コピペで貼り付け</div>
+        <div class="prompt-body">あなたは中立的な家計改善FP。商品の販売はせず、家計簿アプリの使い方も知り尽くしている前提で答えて。
+
+以下の支出データを読み取り、次の手順で出力して。
+
+【手順1：分類】
+「①固定費（住居・通信・保険・サブスク・教育費の月謝など毎月固定）／②変動費（食費・日用品・交際費・被服など）／③貯蓄・投資（NISA・iDeCo・定期積立）／④特別費（年払い・冠婚葬祭・家電など月にならせない）」の4カテゴリに分類。
+
+【手順2：出力】
+（A）カテゴリ別の合計金額・全体に占める割合を表で出力。
+（B）「同年代・同収入の家計平均」と比較して、＋1万円以上ズレているカテゴリを赤字で警告。
+（C）使途不明金（カテゴリ分類できない金額）を明示。
+（D）二重計上・分類ミスの可能性がある明細をリストアップ。
+
+【手順3：改善ポイント】
+今月の家計の特徴を1行で要約したうえで、
+「今月から削れる費用TOP3」を、削減見込み額・難易度（★★★★★）・最初の一歩（行動）の3点セットで提示。
+※「節約しましょう」のような抽象論ではなく、解約URLや窓口名まで具体的に。
+
+【支出データ】
+（CSV／スクショ／箇条書きをここに貼る）
+
+【私の世帯情報】
+・世帯手取り月収：
+・家族構成：
+・住居：持ち家／賃貸
+・改善したい悩みTOP1：</div>
+        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+      </div>
+
+      <!-- 02 -->
+      <div class="prompt-card">
+        <span class="prompt-eyebrow">— 02 / 固定費を削る —</span>
+        <h3 class="prompt-title">サブスク棚卸しシート</h3>
+        <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>クレカ・銀行明細をCSV／スクショで貼り付け（隠れサブスク発掘）</div>
+        <div class="prompt-body">あなたは固定費削減のプロ。
+私の明細から「隠れサブスク」も含めて全て洗い出し、続ける／解約する／代替に切替の判定をして。
+
+【入力】
+・クレカ・キャリア決済・銀行口座引落しの明細（CSV／スクショ／箇条書き）：
+
+【私の状況】
+・月の趣味・娯楽予算：
+・解約しても困らない条件：（例：3ヶ月使ってない／代替がある／値上げされた）
+
+以下を出力して。
+
+1. 検出したサブスク一覧
+　・サービス名／月額／年間／契約日（推定）／カテゴリ（動画・音楽・クラウド・健康・学習・その他）
+
+2. 隠れサブスク警告（特に注意）
+　・初回無料の自動課金
+　・年契約で割高になっているもの
+　・家族で重複契約しているもの
+　・3ヶ月以上利用形跡がないもの
+　・値上げされたが気づかれていないもの
+
+3. 判定（4分類）
+　【今すぐ解約】サービス名／解約方法（URL or 手順）／解約月の節約額
+　【代替に切替】サービス名／代替案（無料・低価格）／切替手順
+　【継続でOK】サービス名／継続の理由
+　【プラン変更】サービス名／現プラン→提案プラン／差額
+
+4. 月／年の節約合計
+
+5. 「今すぐ解約すべきTOP1」（最も後回しにされがちなもの）
+
+最後に、解約後にやるべきこと（解約手続き完了メールの保存・カード明細での確認・1ヶ月後の利用感ヒアリング）を3ステップで提示。</div>
+        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+      </div>
+
+      <!-- 03 -->
+      <div class="prompt-card">
+        <span class="prompt-eyebrow">— 03 / 固定費を削る —</span>
+        <h3 class="prompt-title">保険を見直す（FP診断）</h3>
+        <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>家計全体（貯蓄・収入・住居）を含めてFP視点で診断</div>
+        <div class="prompt-body">あなたは保険商品を販売しない独立系FP。
+保険会社の営業トークは無視し、日本の社会保障制度を前提に、本当に必要な保障だけに絞り込んで診断して。
+
+【契約中の保険】（生命・医療・がん・火災・学資・個人年金・就業不能など全て）
+1. 保険名／月額／加入年齢／主な保障内容／更新型 or 終身：
+2.
+3.
+
+【家族構成】
+・夫（年齢／職業／年収／健康状態）：
+・私（年齢／職業／年収／健康状態）：
+・子（年齢・人数）：
+
+【貯蓄・資産】
+・生活防衛資金（普通預金）：
+・教育資金（学資保険／NISA等）：
+・老後資金（NISA／iDeCo／企業型DC）：
+・その他資産：
+・総資産：
+
+【住居】
+・持ち家／賃貸：
+・住宅ローン残高：
+・団信加入：あり／なし／3大疾病特約あり
+・住居費：月
+
+【公的保障の確認】
+・健康保険：会社員（健保組合）／国保／公務員共済
+・健保組合の付加給付：あり（自己負担上限◯円）／なし／不明
+・遺族年金の見込額（ねんきんネットで確認）：
+・傷病手当金：あり（金額／期間）／なし
+
+【リスク許容度・希望】
+・最も不安なリスク：
+・絶対に守りたいこと：
+・現在の月の保険料合計：
+
+以下を診断して。
+
+1. 生活防衛資金の充足度判定
+　・月の生活費の何ヶ月分あるか（目安：会社員6ヶ月／自営業1年）
+　・公的保障＋貯蓄でカバーできる医療費・収入損失リスク
+
+2. 必要保障額の試算
+　・夫の死亡保障（必要額／現状／過不足）：遺族年金＋貯蓄差し引き計算
+　・私の死亡保障（同上）：家事代行コストも含めて計算
+　・医療保障：高額療養費＋付加給付＋貯蓄でカバーできる範囲
+　・就業不能保障：傷病手当金（給与の2/3が最長1年6ヶ月）＋貯蓄でカバーできる期間
+
+3. 各保険の必要度判定（理由つき）
+　・必要：保険名と理由
+　・不要：保険名と理由（公的＋貯蓄で代替可能な根拠）
+　・要検討：保険名と検討すべきポイント
+
+4. 解約・見直しの優先順位
+　・即解約していい保険TOP3（節約額付き）
+　・減額検討の保険
+　・解約タイミング・解約返戻金の確認方法
+　・更新型は更新前のタイミング
+
+5. 代替手段の提案
+　・NISAで運用する場合の30年シミュレーション
+　・公的制度（高額療養費・付加給付・障害年金）の活用
+　・貯蓄を厚くする方が合理的なケース
+
+6. 見直し後の理想形
+　・月の保険料適正額（手取りの3〜5%が目安）
+　・年間の節約額
+　・浮いたお金の最適な使い道（貯蓄・運用配分）
+
+7. 注意点
+　・解約してから新規加入は「健康告知」のリスク
+　・終身払いと60歳払い済みの違い
+　・解約返戻金の課税関係
+
+保険業界の常識（「医療保険は必須」等）に流されず、消費者目線で正直に診断して。</div>
+        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+      </div>
+
+      <!-- 04 -->
+      <div class="prompt-card">
+        <span class="prompt-eyebrow">— 04 / 教育費 —</span>
+        <h3 class="prompt-title">教育費シミュレーション（大学卒業まで）</h3>
+        <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>子どもの年齢と進学希望を入れて、必要金額と貯蓄ペースを試算</div>
+        <div class="prompt-body">あなたは教育資金プランナー。
+我が家の教育費を、文科省「子供の学習費調査」と日本政策金融公庫「教育費負担の実態調査」の最新データを前提に試算して。
+
+【子どもの情報】
+・第1子：年齢／性別
+・第2子：
+・第3子：
+
+【希望進路パターン】（公立／私立のいずれかで）
+・幼稚園：
+・小学校：
+・中学校：
+・高校：
+・大学：（国公立・私立文系・私立理系・医歯薬・自宅外通学の有無）
+
+【現在の貯蓄】
+・教育資金専用口座：
+・学資保険：（月額／満期金額／返戻率）
+・NISA・ジュニア枠：
+・児童手当の貯蓄状況：
+
+【世帯収入】
+・夫の手取り：
+・私の手取り：
+・住宅ローン残高：
+
+【気になっていること】
+
+以下を出力して。
+
+1. 子どもごとの大学卒業までの総教育費（中央値・最大ケース）
+　・幼稚園〜大学までの内訳（学校教育費・学校給食費・学校外活動費）
+　・自宅外通学の場合の追加費用（仕送り・住居）
+
+2. 必要な月々の貯蓄ペース
+　・「現状の貯蓄ペースで足りるか」判定
+　・不足額（総額・月額）
+
+3. 児童手当をフル活用した場合
+　・0歳〜18歳までの総額（第1子・第3子で違いあり）
+　・全額貯蓄／NISA運用（年利3%・5%）の3パターン比較
+
+4. 学資保険 vs NISA 比較
+　・返戻率／流動性／元本保証／節税の4軸で比較
+　・我が家の場合の最適ミックス
+
+5. 使える公的制度
+　・高校無償化（私立も含む2026年最新の所得制限）
+　・大学無償化（修学支援新制度）の対象になるか
+　・JASSO奨学金（給付型・第一種・第二種）の活用条件
+
+6. 「これだけは始めておきたい」優先アクション3つ
+　・期限／金額／開始手順
+
+最後に、不足額が大きい場合の現実的な選択肢（進路変更・働き方変更・受験戦略）を提示。</div>
+        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+      </div>
+
+      <!-- 05 -->
+      <div class="prompt-card">
+        <span class="prompt-eyebrow">— 05 / 投資・NISA・iDeCo —</span>
+        <h3 class="prompt-title">NISA・iDeCo どっちから始める</h3>
+        <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>始めるか迷っている人向け・優先順位を判断</div>
+        <div class="prompt-body">あなたは中立的な独立系FP。
+私の状況に最適なNISA・iDeCoの活用プランを、節税効果と流動性の両面で教えて。
+
+【私の情報】
+・年齢：
+・年収（額面）：
+・働き方：会社員／自営業／専業主婦・主夫／パート
+・配偶者の年収：
+・子の年齢・人数：
+・住宅ローン控除：あり（残り◯年）／なし
+・所得税率（住宅ローン控除後の実効税率）：
+
+【現在の運用】
+・NISA：している（つみたて／成長／満額活用）／していない
+・iDeCo：している（月◯円）／していない
+・企業型DC：あり（マッチング拠出◯円）／なし
+
+【ゴール】
+・最優先：教育費／老後資金／資産形成全般／節税
+・運用に回せる月額：
+
+以下を教えて。
+
+1. NISAとiDeCo、どっちが優先？理由は？
+　・年齢／年収／用途で変わる判断軸を表で整理
+　・専業主婦・主夫の場合の落とし穴（節税効果が薄い）
+
+2. 月いくら積み立てるのが現実的？
+　・手取り×投資余力（一般的には5〜15%）
+　・ボーナス併用 vs 月固定の比較
+
+3. iDeCoの節税効果（年いくら戻る？）
+　・所得税＋住民税の軽減額の試算
+　・年末調整／確定申告の手順
+
+4. 始めるベストなタイミング
+　・「相場が下がってから」が間違いな理由
+　・新NISAの非課税期間と時間分散の優位性
+
+5. 「やめておいたほうがいい」NG行動5つ
+　・暴落時に積立停止
+　・短期で乗り換え
+　・テーマ型・レバレッジ型に集中
+　・iDeCoを生活防衛資金より先に始める
+　・SNSで話題の銘柄を真似る
+
+6. うちの場合の最適配分
+　・つみたて投資枠／成長投資枠／iDeCo の月額配分
+
+最後に「我が家がまずやる1つ」を1行で。</div>
+        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+      </div>
+
+      <!-- 06 -->
+      <div class="prompt-card">
+        <span class="prompt-eyebrow">— 06 / 税金・給付金 —</span>
+        <h3 class="prompt-title">ふるさと納税の限度額</h3>
+        <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>年収と家族構成から「概算」を出す。実寄付前に必ず公式シミュレーターで二重確認。</div>
+        <div class="prompt-body">あなたは税理士。
+ふるさと納税の限度額の「概算」と最適活用法を、最新の控除ルールで教えて。
+※2025年10月以降ポータルサイトのポイント還元廃止／2026年も継続。
+※AI試算は概算のみ。最終確定額は必ず公式シミュレーターで二重確認してから寄付する前提で答えて。
+
+【家族情報】
+・夫の年収（額面）：
+・私の年収（額面）：
+・子の人数・年齢（16歳以上は扶養控除あり）：
+・住宅ローン控除：あり（年間控除額◯円）／なし
+・iDeCo：月◯円
+・小規模企業共済：月◯円
+・医療費控除予定額：
+・社会保険料控除（給与天引き分以外）：
+・生命保険料控除：
+・地震保険料控除：
+
+以下を教えて。
+
+1. 夫の限度額（住民税所得割×20%目安）
+　・基本ライン（控除なし）
+　・各種控除を反映した実質限度額
+
+2. 私の限度額（同上）
+
+3. 世帯としての最大活用方法
+　・夫婦それぞれが寄付した場合のメリット
+　・名義（クレカ・寄付者）に注意
+
+4. ワンストップ特例 vs 確定申告どちらがいいか
+　・ワンストップ：5自治体まで／給与所得のみ／申請期限1/10
+　・確定申告：医療費控除や住宅ローン控除1年目と併用するとき必須
+
+5. おすすめ返礼品の選び方
+　・還元率30%超で家計に貢献するカテゴリ
+　・冷凍庫を圧迫しない量の選び方
+　・お米・お肉・日用品など消費期限の長いもの優先
+
+6. 限度額を超えたらどうなるか
+　・自己負担2,000円が増える仕組み
+　・余裕を見て9割で抑える運用ルール
+
+7. 落とし穴
+　・産休・育休でその年の所得が下がるケース
+　・転職・退職で年収が変わるケース
+　・ワンストップ特例の申請忘れリカバリー手順
+
+8. 寄付前の公式シミュレーター二重確認（必須）
+　・楽天ふるさと納税「詳細版シミュレーター」
+　・ふるなび「控除上限額シミュレーション」
+　・さとふる「控除額シミュレーション」
+　・ふるさとチョイス「控除額シミュレーション」
+　※いずれか2サイトで試算→近い額が出たら採用、ズレが大きいときは税理士・FPに相談。
+
+最後に必ず以下を出力：
+「我が家の今年の最適寄付額（概算）：◯◯円」
+「⚠️ この金額はAIによる概算です。実際の寄付前に、上記の公式シミュレーター（できれば2社）で必ず再計算してください。AIは最新の税制改正・自治体ごとの細かい控除を反映できない可能性があります。」</div>
+        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+      </div>
+
+      <!-- 07 -->
+      <div class="prompt-card">
+        <span class="prompt-eyebrow">— 07 / 夫婦・家族 —</span>
+        <h3 class="prompt-title">夫婦お金会議の議事進行</h3>
+        <div class="prompt-usage"><span class="prompt-usage-label">使い方：</span>夫婦お金会議の議題と進行を作る</div>
+        <div class="prompt-body">あなたは夫婦カウンセリングと家計に詳しいFP。
+夫婦で月1回行うお金会議の進行台本を作って。
+※片方が責められたり、感情的な口論にならないトーンで。
+
+【今月の状況】
+・先月の家計収支：
+・今月起きたお金関係の出来事（昇給・予想外の出費など）：
+・直近の悩み：
+・夫婦で話したいテーマ：
+
+【会議の目的】（チェック）
+・現状共有
+・将来計画（教育費・住宅・老後）
+・支出のルール決め
+・特別な決断（転職・引越し・大きな買い物）
+
+【私たち夫婦の特徴】
+・夫の性格：
+・私の性格：
+・お金の話で揉めやすいパターン：
+
+以下を出力して。
+
+1. 会議のアジェンダ（合計60分以内）
+　・冒頭5分：感謝・労いの共有
+　・15分：先月の数値確認
+　・20分：今月のテーマ討議
+　・15分：来月のアクション決定
+　・5分：次回の議題予約
+
+2. 各議題の話し合いの進め方
+　・冒頭の口火を切るフレーズ
+　・感情的にならない切り出し方（「責める」ではなく「相談する」）
+
+3. 揉めそうなポイントの回避策
+　・支出の差を指摘するときの言い換え
+　・夫の趣味出費／私のママ友交際費 の話し方
+　・実家への支援を話し合うとき
+
+4. 議事録テンプレ
+　・決まったこと／持ち越し／担当／期限
+
+5. 次月までの宿題3つ
+　・夫の宿題／私の宿題／2人の宿題
+
+6. ファイナル質問
+　・「来月までに2人で達成したい1つ」を決める
+
+最後に、会議が荒れたときに使う「タイムアウト合言葉」を1つ提案。</div>
+        <button class="copy-btn"><span class="copy-icon"></span>プロンプトをコピー</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast">✓ プロンプトをコピーしました</div>
+
+<footer>
+  <p style="opacity:0.5;">© 2026 Pon</p>
+</footer>
+
+<script>
+  const copyButtons = document.querySelectorAll('.copy-btn');
+  const toast = document.getElementById('toast');
+  let toastTimeout;
+
+  copyButtons.forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const card = btn.closest('.prompt-card');
+      const promptText = card.querySelector('.prompt-body').innerText;
+      try {
+        await navigator.clipboard.writeText(promptText);
+        btn.classList.add('copied');
+        const span = btn.querySelector('.copy-icon').parentNode;
+        span.lastChild.textContent = 'コピーしました';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          span.lastChild.textContent = 'プロンプトをコピー';
+        }, 2000);
+        clearTimeout(toastTimeout);
+        toast.classList.add('show');
+        toastTimeout = setTimeout(() => toast.classList.remove('show'), 2400);
+      } catch (err) {
+        const textArea = document.createElement('textarea');
+        textArea.value = promptText;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        clearTimeout(toastTimeout);
+        toast.classList.add('show');
+        toastTimeout = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
